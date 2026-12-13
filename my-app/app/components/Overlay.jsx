@@ -57,9 +57,7 @@ function Hero() {
       id="top"
       className="relative flex min-h-screen flex-col justify-center px-5 pt-28 pb-16 lg:px-[6%]"
     >
-      <Tag label={`${profile.role} — available for work`} />
-
-      <h1 className="mt-8 max-w-4xl text-6xl font-bold uppercase leading-[0.95] tracking-tight sm:text-7xl lg:text-8xl">
+      <h1 className="max-w-4xl text-6xl font-bold uppercase leading-[0.95] tracking-tight sm:text-7xl lg:text-8xl">
         I build
         <br />
         scalable
