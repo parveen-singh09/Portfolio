@@ -7,7 +7,7 @@ const framePath = (i) =>
   `/frames/ezgif-frame-${String(i + 1).padStart(3, '0')}.jpg`;
 
 // Fixed full-viewport black canvas with shrunk, centered portrait.
-// Whole-page scroll drives continuous forward-and-reverse ping-pong frames.
+// Whole-page scroll scrubs once from frame 1 at the top to frame 120 at the end.
 export function FrameBackground() {
   const canvasRef = useRef(null);
 
@@ -112,11 +112,7 @@ export function FrameBackground() {
       ctx.fillRect(x0 - pad, y0 + h * 0.72, w + pad * 2, h * 0.28 + pad);
     };
 
-    const frameForProgress = (p) => {
-      if (reduceMotion) return p * (FRAME_COUNT - 1);
-      // 3 half-cycles across full scroll: 0 -> 119 -> 0 -> 119.
-      return (0.5 - 0.5 * Math.cos(p * Math.PI * 3)) * (FRAME_COUNT - 1);
-    };
+    const frameForProgress = (p) => p * (FRAME_COUNT - 1);
 
     for (let i = 0; i < FRAME_COUNT; i++) {
       const img = new Image();
