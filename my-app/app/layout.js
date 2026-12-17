@@ -1,23 +1,25 @@
-import { Outfit, Ovo } from "next/font/google";
-import "./globals.css";
+import { Google_Sans } from 'next/font/google';
+import './globals.css';
 
-const outfit = Outfit({
-  subsets: ["latin"], weight : ["400", "500", "600"], variable: "--font-outfit"
-});
-
-const ovo = Ovo({
-  subsets: ["latin"], weight : ["400"], variable: "--font-ovo"
+const googleSans = Google_Sans({
+  subsets: ['latin'],
+  variable: '--font-google-sans',
 });
 
 export const metadata = {
-  title: "Portfolio - Parveen",
-  description: "",
+  title: 'Parveen Singh | Full Stack Developer',
+  description:
+    'Portfolio of Parveen Singh, Full Stack Developer specializing in Java, Spring Boot, distributed systems, and React.',
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className="scroll-smooth dark">
-      <body className={`${outfit.variable} ${ovo.variable} antialiased leading-8 overflow-x-hidden dark:bg-c dark:text-white `}>{children}</body>
+    <html lang="en" className={`${googleSans.variable} scroll-smooth dark`}>
+      <body
+        className={`${googleSans.className} bg-black text-white antialiased overflow-x-hidden`}
+      >
+        {children}
+      </body>
     </html>
   );
 }

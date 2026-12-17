@@ -1,320 +1,370 @@
 'use client';
-import { useState } from 'react';
+import {
+  ArrowUpRight,
+  Code2,
+  Download,
+  GraduationCap,
+  Mail,
+  Play,
+  Trophy,
+} from 'lucide-react';
 import { profile, projects } from '../data/profile';
+import { GithubFilledIcon, TechBadge } from './TechBadge';
 
-const navLinks = [
-  ['Home', '#top'],
-  ['About', '#about'],
-  ['Projects', '#projects'],
-  ['Contact', '#contact'],
-];
+const METRIC_META = {
+  dsa: {
+    Icon: Code2,
+    iconColor: 'text-emerald-400',
+    accentBorder: 'border-t-emerald-500/60',
+  },
+  rank: {
+    Icon: Trophy,
+    iconColor: 'text-amber-400',
+    accentBorder: 'border-t-amber-500/60',
+  },
+  youtube: {
+    Icon: Play,
+    iconColor: 'text-rose-400',
+    accentBorder: 'border-t-rose-500/60',
+  },
+  degree: {
+    Icon: GraduationCap,
+    iconColor: 'text-sky-400',
+    accentBorder: 'border-t-sky-500/60',
+  },
+};
 
-const pill = 'rounded-full border border-white/15 bg-white/5 backdrop-blur-md';
-const card = 'rounded-2xl border border-white/10 bg-white/[0.06] backdrop-blur-xl';
+function Nav() {
+  return (
+    <header className="fixed top-0 left-0 z-50 h-18 w-full bg-gradient-to-b from-black via-black/80 to-transparent">
+      <nav className="mx-auto flex h-full items-center justify-between px-6 lg:px-[4%]">
+        <a
+          href="#top"
+          className="text-base font-semibold tracking-tight text-white"
+        >
+          {profile.name}
+        </a>
 
-function Tag({ label }) {
+        <div className="flex items-center gap-6 text-sm font-medium text-neutral-300">
+          <a href="#top" className="hidden transition hover:text-white sm:inline">
+            Overview
+          </a>
+          <a
+            href="#capabilities"
+            className="hidden transition hover:text-white sm:inline"
+          >
+            Stack
+          </a>
+          <a href="#projects" className="transition hover:text-white">
+            Projects
+          </a>
+          <a
+            href={profile.resume}
+            download
+            className="inline-flex items-center gap-2 rounded-md bg-white px-3.5 py-1.5 text-sm font-semibold text-black transition hover:bg-neutral-200"
+          >
+            <Download className="h-4 w-4" strokeWidth={2.2} />
+            <span>Resume</span>
+          </a>
+        </div>
+      </nav>
+    </header>
+  );
+}
+
+function MetricCard({ metric }) {
+  const { Icon, iconColor, accentBorder } =
+    METRIC_META[metric.id] || METRIC_META.dsa;
+
   return (
     <div
-      className={`inline-flex w-max items-center gap-2 px-4 py-1.5 text-xs uppercase tracking-widest text-white/70 ${pill}`}
+      className={`flex h-full flex-col justify-between gap-4 rounded-xl border border-neutral-800 border-t-2 ${accentBorder} bg-[#0b0b0e] p-5 transition hover:border-neutral-700`}
     >
-      <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-      {label}
+      <div className="flex items-center justify-between gap-2">
+        <span className="text-sm font-semibold tracking-wider text-neutral-400">
+          {metric.tag}
+        </span>
+        <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-neutral-800 bg-neutral-950">
+          <Icon className={`h-4 w-4 ${iconColor}`} strokeWidth={2} />
+        </span>
+      </div>
+
+      <div>
+        <div className="text-3xl font-bold tracking-tight tabular-nums text-white xl:text-4xl">
+          {metric.value}
+        </div>
+        <div className="mt-1.5 text-sm font-semibold text-white">
+          {metric.label}
+        </div>
+        <div className="mt-0.5 text-sm leading-snug text-neutral-400">
+          {metric.detail}
+        </div>
+      </div>
     </div>
   );
 }
 
-function Nav() {
+function ProjectOverview({ project }) {
   return (
-    <nav className="fixed top-0 left-0 z-50 flex w-full items-center justify-between px-5 py-5 lg:px-[6%]">
-      <a href="#top" className="text-2xl font-semibold tracking-tight text-orange-500">
-        Parveen
-      </a>
-      <ul className={`hidden items-center gap-1 px-2 py-2 text-sm md:flex ${pill}`}>
-        {navLinks.map(([label, href]) => (
-          <li key={href}>
-            <a
-              href={href}
-              className="rounded-full px-4 py-2 text-white/80 transition hover:bg-white/10 hover:text-white"
-            >
-              {label}
-            </a>
-          </li>
-        ))}
-      </ul>
-      <a
-        href="#contact"
-        className="rounded-full bg-accent px-6 py-2.5 text-sm font-medium text-ink transition hover:bg-accent-soft"
-      >
-        Let&apos;s talk
-      </a>
-    </nav>
-  );
-}
+    <div className="space-y-5">
+      <div className="flex items-center gap-3 text-sm font-semibold tracking-widest text-rose-400">
+        <span>PROJECT {project.index}</span>
+        <span className="h-px w-8 bg-rose-500/60" />
+      </div>
 
-function Hero() {
-  return (
-    <section
-      id="top"
-      className="relative flex min-h-screen flex-col justify-center px-5 pt-28 pb-16 lg:px-[6%]"
-    >
-      <h1 className="max-w-4xl text-6xl font-bold uppercase leading-[0.95] tracking-tight sm:text-7xl lg:text-8xl">
-        I build
-        <br />
-        scalable
-        <br />
-        <span className="font-Ovo italic text-accent lowercase">systems</span>
-      </h1>
+      <h2 className="text-4xl font-bold tracking-tight text-white xl:text-5xl">
+        {project.title}
+      </h2>
 
-      <p className="mt-8 max-w-lg text-white/70">
-        Full Stack Developer specializing in {profile.tagline}. I design
-        distributed backends and the interfaces on top of them — from
-        event-driven microservices to clean REST APIs.
+      <p className="max-w-md text-base leading-relaxed text-neutral-300">
+        {project.subtitle}
       </p>
 
-      <div className="mt-10 flex flex-wrap gap-4">
-        <a
-          href="#contact"
-          className="flex items-center gap-2 rounded-full bg-accent px-8 py-3.5 font-medium text-ink transition hover:bg-accent-soft"
-        >
-          Contact me <span aria-hidden>↗</span>
-        </a>
-        <a
-          href={profile.resume}
-          download
-          className={`flex items-center gap-2 px-8 py-3.5 font-medium text-white transition hover:bg-white/10 ${pill}`}
-        >
-          My resume <span aria-hidden>↓</span>
-        </a>
-      </div>
-
-      <div
-        className={`mt-12 w-max max-w-full p-5 lg:absolute lg:right-[6%] lg:top-1/2 lg:mt-0 lg:-translate-y-1/2 ${card}`}
-      >
-        <div className="text-xs uppercase tracking-widest text-white/50">
-          Get in touch
-        </div>
-        <a
-          href={`mailto:${profile.email}`}
-          className="mt-2 block text-lg font-medium transition hover:text-accent"
-        >
-          {profile.email}
-        </a>
-        <div className="mt-1 text-sm text-white/60">{profile.location}</div>
-        <div className="mt-4 flex gap-2 text-sm">
-          <a
-            href={profile.socials.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`px-3 py-1.5 transition hover:bg-white/10 ${pill}`}
-          >
-            GitHub
-          </a>
-          <a
-            href={profile.socials.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`px-3 py-1.5 transition hover:bg-white/10 ${pill}`}
-          >
-            LinkedIn
-          </a>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function About() {
-  return (
-    <section
-      id="about"
-      className="relative flex min-h-screen flex-col justify-center px-5 py-24 lg:px-[6%]"
-    >
-      <Tag label="About me" />
-
-      <h2 className="mt-6 max-w-4xl text-4xl font-bold uppercase leading-tight tracking-tight sm:text-5xl lg:text-6xl">
-        I build systems that{' '}
-        <span className="text-accent">scale and stay reliable</span>
-      </h2>
-
-      <div className="mt-10 max-w-6xl">
-        <p className="max-w-3xl text-lg leading-relaxed text-white/70">
-          {profile.summary}
-        </p>
-
-        <div className="mt-8 grid max-w-4xl gap-4 sm:grid-cols-3">
-          {profile.achievements.map((a) => (
-            <div key={a.label} className={`p-5 ${card}`}>
-              <div className="text-3xl font-bold text-accent">{a.stat}</div>
-              <div className="mt-1 text-sm text-white/60">{a.label}</div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <div className="mt-12 grid max-w-6xl gap-x-10 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
-        {Object.entries(profile.skills).map(([group, items]) => (
-          <div key={group}>
-            <div className="mb-3 text-sm font-medium text-white/50">
-              {group}
-            </div>
-            <div className="flex flex-wrap gap-2">
-              {items.map((s) => (
-                <span key={s} className={`px-3 py-1.5 text-sm text-white/80 ${pill}`}>
-                  {s}
-                </span>
-              ))}
-            </div>
-          </div>
+      <div className="flex flex-wrap gap-2">
+        {project.stack.map((tech) => (
+          <TechBadge key={tech} name={tech} />
         ))}
       </div>
-    </section>
-  );
-}
 
-function Projects() {
-  return (
-    <section
-      id="projects"
-      className="relative flex min-h-screen flex-col justify-center px-5 py-24 lg:px-[6%]"
-    >
-      <Tag label="My work" />
-
-      <h2 className="mt-6 max-w-4xl text-4xl font-bold uppercase leading-tight tracking-tight sm:text-5xl lg:text-6xl">
-        Projects I&apos;ve <span className="text-accent">shipped</span>
-      </h2>
-
-      <div className="mt-12 grid max-w-6xl gap-6 lg:grid-cols-2">
-        {projects.map((p) => (
-          <div key={p.title} className={`flex flex-col p-7 ${card}`}>
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <h3 className="text-2xl font-bold">{p.title}</h3>
-                <p className="mt-1 text-white/60">{p.tagline}</p>
-              </div>
-              <a
-                href={p.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="shrink-0 whitespace-nowrap rounded-full border border-accent/40 px-4 py-1.5 text-sm text-accent transition hover:bg-accent hover:text-ink"
-              >
-                {p.linkLabel} ↗
-              </a>
-            </div>
-
-            <div className="mt-4 flex flex-wrap gap-2">
-              {p.stack.map((s) => (
-                <span
-                  key={s}
-                  className="rounded-md bg-white/10 px-2.5 py-1 text-xs text-white/70"
-                >
-                  {s}
-                </span>
-              ))}
-            </div>
-
-            <ul className="mt-5 space-y-2.5">
-              {p.points.map((pt, i) => (
-                <li key={i} className="flex gap-2.5 text-sm text-white/70">
-                  <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent" />
-                  {pt}
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-function Contact() {
-  const [result, setResult] = useState('');
-
-  const onSubmit = async (event) => {
-    event.preventDefault();
-    const formData = new FormData(event.target);
-    formData.append('access_key', profile.web3formsKey);
-    setResult('Sending…');
-    try {
-      const res = await fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        body: formData,
-      });
-      const data = await res.json();
-      setResult(data.success ? 'Message sent — thanks!' : 'Something went wrong.');
-      if (data.success) event.target.reset();
-    } catch {
-      setResult('Network error — try again.');
-    }
-  };
-
-  return (
-    <section
-      id="contact"
-      className="relative flex min-h-screen flex-col justify-center px-5 py-24 lg:px-[6%]"
-    >
-      <Tag label="Contact" />
-
-      <h2 className="mt-6 max-w-3xl text-4xl font-bold uppercase leading-tight tracking-tight sm:text-5xl lg:text-6xl">
-        Let&apos;s build something <span className="text-accent">together</span>
-      </h2>
-
-      <form onSubmit={onSubmit} className={`mt-10 max-w-2xl p-6 ${card}`}>
-        <div className="grid gap-4 sm:grid-cols-2">
-          <input
-            name="name"
-            type="text"
-            required
-            placeholder="Your name"
-            className="rounded-lg border border-white/10 bg-white/5 p-3 outline-none placeholder:text-white/40 focus:border-accent"
-          />
-          <input
-            name="email"
-            type="email"
-            required
-            placeholder="Your email"
-            className="rounded-lg border border-white/10 bg-white/5 p-3 outline-none placeholder:text-white/40 focus:border-accent"
-          />
-        </div>
-        <textarea
-          name="message"
-          rows="5"
-          required
-          placeholder="Your message"
-          className="mt-4 w-full rounded-lg border border-white/10 bg-white/5 p-3 outline-none placeholder:text-white/40 focus:border-accent"
-        />
-        <button
-          type="submit"
-          className="mt-4 flex items-center gap-2 rounded-full bg-accent px-8 py-3 font-medium text-ink transition hover:bg-accent-soft"
+      <div className="pt-1">
+        <a
+          href={project.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2 rounded-md bg-white px-4 py-2.5 text-sm font-semibold text-black transition hover:bg-neutral-200"
         >
-          Send message <span aria-hidden>↗</span>
-        </button>
-        {result && <p className="mt-4 text-sm text-white/70">{result}</p>}
-      </form>
+          <span>{project.linkLabel}</span>
+          <ArrowUpRight className="h-4 w-4" strokeWidth={2.2} />
+        </a>
+      </div>
+    </div>
+  );
+}
 
-      <footer className="mt-16 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 text-sm text-white/60 sm:flex-row sm:items-center">
-        <p>© 2026 {profile.name}. All rights reserved.</p>
-        <div className="flex gap-6">
-          <a href={profile.socials.github} target="_blank" rel="noopener noreferrer" className="hover:text-white">
-            GitHub
-          </a>
-          <a href={profile.socials.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-white">
-            LinkedIn
-          </a>
+function ProjectSpecs({ project }) {
+  return (
+    <div className="divide-y divide-neutral-800/80 rounded-xl border border-neutral-800 bg-[#0b0b0e]">
+      {project.specs.map((spec) => (
+        <div key={spec.label} className="p-5">
+          <div className="text-sm font-semibold text-rose-400">
+            {spec.label}
+          </div>
+          <p className="mt-1 text-base leading-relaxed text-neutral-200">
+            {spec.detail}
+          </p>
         </div>
-      </footer>
-    </section>
+      ))}
+    </div>
   );
 }
 
 export function Overlay() {
+  const [gateway, dialogBuddy] = projects;
+
   return (
     <div className="relative z-10">
       <Nav />
-      <Hero />
-      <About />
-      <Projects />
-      <Contact />
+
+      {/* Mobile top spacer keeps the animated portrait unobstructed on load */}
+      <div className="h-[68vw] sm:h-[46vw] lg:hidden" aria-hidden="true" />
+
+      <div className="bg-black lg:bg-transparent">
+        {/* Band 1: Identity & Key Metrics */}
+        <section
+          id="top"
+          className="px-6 py-12 lg:flex lg:min-h-screen lg:items-center lg:px-[4%] lg:pt-24 lg:pb-16"
+        >
+          <div className="grid w-full grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_38vw_minmax(0,1fr)] lg:items-center">
+            <div className="space-y-6">
+              <div className="flex items-center gap-2.5 text-sm font-medium tracking-wide text-neutral-400">
+                <span className="h-2 w-2 rounded-full bg-rose-500" />
+                <span>
+                  {profile.role} · {profile.location}
+                </span>
+              </div>
+
+              <h1 className="text-5xl font-bold leading-[0.95] tracking-[-0.03em] text-white sm:text-6xl xl:text-7xl">
+                {profile.firstName}
+                <br />
+                {profile.lastName}
+              </h1>
+
+              <p className="max-w-md text-base leading-relaxed text-neutral-300">
+                {profile.summary}
+              </p>
+
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <a
+                  href={profile.resume}
+                  download
+                  className="inline-flex items-center gap-2 rounded-md bg-white px-4 py-2.5 text-sm font-semibold text-black transition hover:bg-neutral-200"
+                >
+                  <Download className="h-4 w-4" strokeWidth={2.2} />
+                  <span>Resume</span>
+                </a>
+                <a
+                  href={profile.socials.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-md border border-neutral-800 bg-[#0b0b0e] px-4 py-2.5 text-sm font-medium text-white transition hover:border-neutral-600"
+                >
+                  <GithubFilledIcon className="h-4 w-4" />
+                  <span>GitHub</span>
+                </a>
+              </div>
+            </div>
+
+            <div className="hidden lg:block" aria-hidden="true" />
+
+            <div className="space-y-3">
+              <div className="grid grid-cols-2 gap-3">
+                {profile.metrics.map((metric) => (
+                  <MetricCard key={metric.id} metric={metric} />
+                ))}
+              </div>
+
+              <a
+                href={`mailto:${profile.email}`}
+                className="flex items-center justify-between gap-3 rounded-xl border border-neutral-800 bg-[#0b0b0e] px-5 py-4 text-sm transition hover:border-neutral-700"
+              >
+                <span className="flex items-center gap-2.5 font-medium text-white">
+                  <Mail className="h-4 w-4 text-rose-400" strokeWidth={2} />
+                  <span>{profile.email}</span>
+                </span>
+                <ArrowUpRight
+                  className="h-4 w-4 shrink-0 text-neutral-400"
+                  strokeWidth={2}
+                />
+              </a>
+            </div>
+          </div>
+        </section>
+
+        {/* Band 2: Engineering Focus & Technical Matrix */}
+        <section
+          id="capabilities"
+          className="border-t border-neutral-900 px-6 py-16 lg:flex lg:min-h-screen lg:items-center lg:border-t-0 lg:px-[4%] lg:py-24"
+        >
+          <div className="grid w-full grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_38vw_minmax(0,1fr)] lg:items-center">
+            <div className="space-y-6">
+              <div className="flex items-center gap-3 text-sm font-semibold tracking-widest text-rose-400">
+                <span>02 / CAPABILITIES</span>
+                <span className="h-px w-8 bg-rose-500/60" />
+              </div>
+
+              <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+                Systems &amp; Stack
+              </h2>
+
+              <div className="space-y-5">
+                {profile.focusAreas.map((item) => (
+                  <div
+                    key={item.area}
+                    className="border-l-2 border-rose-500/80 pl-4"
+                  >
+                    <h3 className="text-base font-semibold text-white">
+                      {item.area}
+                    </h3>
+                    <p className="mt-1 text-base leading-relaxed text-neutral-300">
+                      {item.summary}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="hidden lg:block" aria-hidden="true" />
+
+            <div className="divide-y divide-neutral-800/80 rounded-xl border border-neutral-800 bg-[#0b0b0e]">
+              {profile.skillGroups.map((group) => (
+                <div key={group.category} className="p-4 sm:px-5 sm:py-4">
+                  <div className="text-sm font-medium text-neutral-400">
+                    {group.category}
+                  </div>
+                  <div className="mt-2.5 flex flex-wrap gap-2">
+                    {group.items.map((skill) => (
+                      <TechBadge key={skill} name={skill} dark />
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Band 3: Project 01 - Smart API Gateway */}
+        <section
+          id="projects"
+          className="border-t border-neutral-900 px-6 py-16 lg:flex lg:min-h-screen lg:items-center lg:border-t-0 lg:px-[4%] lg:py-24"
+        >
+          <div className="grid w-full grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_38vw_minmax(0,1fr)] lg:items-center">
+            <ProjectOverview project={gateway} />
+            <div className="hidden lg:block" aria-hidden="true" />
+            <ProjectSpecs project={gateway} />
+          </div>
+        </section>
+
+        {/* Band 4: Project 02 - DialogBuddy (Alternating Layout) & Footer */}
+        <section className="border-t border-neutral-900 px-6 pt-16 pb-12 lg:flex lg:min-h-screen lg:flex-col lg:justify-between lg:border-t-0 lg:px-[4%] lg:pt-24 lg:pb-10">
+          <div className="my-auto grid w-full grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_38vw_minmax(0,1fr)] lg:items-center">
+            <div className="order-2 lg:order-1">
+              <ProjectSpecs project={dialogBuddy} />
+            </div>
+
+            <div className="hidden lg:order-2 lg:block" aria-hidden="true" />
+
+            <div className="order-1 lg:order-3">
+              <ProjectOverview project={dialogBuddy} />
+            </div>
+          </div>
+
+          <footer className="mt-16 grid w-full grid-cols-1 gap-5 border-t border-neutral-900 pt-6 text-sm text-neutral-400 lg:grid-cols-[minmax(0,1fr)_38vw_minmax(0,1fr)] lg:items-center lg:border-t-0">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+              <span className="text-neutral-300">
+                © 2026 {profile.name}
+              </span>
+              <span className="text-neutral-700">·</span>
+              <a
+                href={`mailto:${profile.email}`}
+                className="transition hover:text-white"
+              >
+                {profile.email}
+              </a>
+            </div>
+
+            <div className="hidden lg:block" aria-hidden="true" />
+
+            <div className="flex items-center gap-5 whitespace-nowrap lg:justify-end">
+              <a
+                href={profile.socials.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 transition hover:text-white"
+              >
+                <GithubFilledIcon className="h-4 w-4" />
+                <span>GitHub</span>
+              </a>
+              <a
+                href={profile.socials.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 transition hover:text-white"
+              >
+                <span>LinkedIn</span>
+                <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2} />
+              </a>
+              <a
+                href={profile.resume}
+                download
+                className="inline-flex items-center gap-1.5 transition hover:text-white"
+              >
+                <Download className="h-3.5 w-3.5" strokeWidth={2} />
+                <span>Resume</span>
+              </a>
+            </div>
+          </footer>
+        </section>
+      </div>
     </div>
   );
 }

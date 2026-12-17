@@ -1,80 +1,148 @@
-// Single source of truth for portfolio content. Mirrors the resume.
+// Single source of truth for portfolio content. Mirrors public/parveen-resume.pdf.
 export const profile = {
   name: 'Parveen Singh',
+  firstName: 'Parveen',
+  lastName: 'Singh',
   role: 'Full Stack Developer',
-  tagline: 'Java · Spring Boot · React',
+  location: 'Indore, India',
   email: 'parveen.singh.lodhi@gmail.com',
   phone: '+91-9996314237',
-  location: 'Indore, India',
   resume: '/parveen-resume.pdf',
-  // Public Web3Forms access key (client-side by design).
-  web3formsKey: '844135e8-eefd-4422-8e98-49414a3ded05',
   summary:
-    'Full Stack Developer specializing in Java, Spring Boot and React.js. I build distributed, scalable systems — including a multi-tenant API gateway with a control plane for route management and a data plane for live request routing. Competitive programming background with 1500+ problems solved, focused on reliable systems and efficient APIs.',
-  socials: {
-    github: 'https://github.com/parveen-singh09',
-    linkedin: 'https://www.linkedin.com/in/parveen-s-809880218',
-    // TODO: add profile URLs — resume lists these but the PDF hides the links.
-    leetcode: '',
-    codeforces: '',
-    codechef: '',
-  },
+    'Full Stack Developer specializing in Java, Spring Boot, and React.js, focused on distributed backends, real-time messaging, and reliable APIs.',
   education: {
-    school:
-      'Shri Govindram Seksaria Institute of Technology and Science (SGSITS), Indore',
+    institution: 'SGSITS, Indore',
+    fullName:
+      'Shri Govindram Seksaria Institute of Technology and Science, Indore',
     degree: 'B.Tech in Civil Engineering',
     period: 'Expected 2027',
   },
-  // Grouped exactly as the resume's Technical Skills section.
-  skills: {
-    Languages: ['Java', 'C++', 'HTML', 'CSS'],
-    'Frameworks & Libraries': ['Spring Boot', 'REST APIs', 'React'],
-    Databases: ['MySQL (SQL)', 'NoSQL'],
-    'Tools & Platforms': ['Git', 'GitHub', 'Docker', 'Kafka', 'Redis', 'Postman'],
-    'Architecture & Design': [
-      'Microservices',
-      'Low-Level Design (LLD)',
-      'REST API Design',
-    ],
-    'CS Fundamentals': ['Data Structures & Algorithms', 'OOP'],
-  },
-  achievements: [
+  metrics: [
     {
-      stat: '1500+',
-      label: 'Problems solved across LeetCode, Codeforces, CodeChef & GeeksforGeeks',
+      id: 'dsa',
+      tag: 'DSA & CP',
+      value: '1500+',
+      label: 'Problems Solved',
+      detail: 'LeetCode & Codeforces',
     },
     {
-      stat: '11,640',
-      label: 'Views across 63 videos on the Logic Layer YouTube channel',
+      id: 'rank',
+      tag: 'CONTEST',
+      value: '703',
+      label: 'Global Rank',
+      detail: 'Codeforces Div. 2 Contest',
+    },
+    {
+      id: 'youtube',
+      tag: 'YOUTUBE',
+      value: '11.6K',
+      label: 'Channel Views',
+      detail: '63 videos on Logic Layer',
+    },
+    {
+      id: 'degree',
+      tag: 'EDUCATION',
+      value: '2027',
+      label: 'B.Tech SGSITS',
+      detail: 'Indore, Expected Graduation',
     },
   ],
+  focusAreas: [
+    {
+      area: 'Distributed Backends',
+      summary:
+        'Multi-service Spring Boot architectures with control and data plane separation, REST APIs, and Low-Level Design.',
+    },
+    {
+      area: 'Real-Time & Streaming',
+      summary:
+        'Zero-downtime Kafka event pipelines, Redis pub/sub scaling, WebSocket signaling, and peer-to-peer WebRTC.',
+    },
+    {
+      area: 'Security & Persistence',
+      summary:
+        'OAuth2 and JWT authentication, Flyway-managed MySQL & PostgreSQL schemas, MongoDB analytics, and Docker.',
+    },
+  ],
+  skillGroups: [
+    {
+      category: 'Languages',
+      items: ['Java', 'C++', 'HTML', 'CSS'],
+    },
+    {
+      category: 'Frameworks',
+      items: ['Spring Boot', 'REST APIs', 'React'],
+    },
+    {
+      category: 'Databases',
+      items: ['MySQL (SQL)', 'PostgreSQL', 'MongoDB'],
+    },
+    {
+      category: 'Infrastructure',
+      items: ['Kafka', 'Redis', 'Docker', 'Git', 'Postman'],
+    },
+    {
+      category: 'Architecture & CS',
+      items: ['Microservices', 'LLD', 'REST Design', 'DSA', 'OOP'],
+    },
+  ],
+  socials: {
+    github: 'https://github.com/parveen-singh09',
+    linkedin: 'https://www.linkedin.com/in/parveen-s-809880218',
+  },
 };
 
 export const projects = [
   {
+    index: '01',
     title: 'Smart API Gateway',
-    tagline: 'Multi-tenant API gateway with live, zero-downtime route updates',
-    stack: ['Java', 'Spring Boot', 'Kafka', 'Redis', 'MySQL', 'MongoDB', 'React', 'Docker'],
+    subtitle: 'Multi-tenant API gateway with zero-downtime route updates',
     url: 'https://github.com/parveen-singh09',
     linkLabel: 'GitHub',
-    points: [
-      'Built as three Spring Boot microservices: a control plane (route + tenant management), a data plane (request routing), and an event-driven analytics service.',
-      'Live config propagation over Kafka — routes created in the React admin console apply instantly, with no restart or downtime.',
-      'Secured service-to-service and client traffic with JWT (OAuth2 resource server); Redis for low-latency route caching.',
-      'MySQL schema via Flyway, usage events streamed to MongoDB over Kafka, Kafka and Redis containerized with Docker Compose.',
+    stack: ['Java', 'Spring Boot', 'Kafka', 'Redis', 'MySQL', 'MongoDB', 'React', 'Docker'],
+    specs: [
+      {
+        label: 'Architecture',
+        detail: 'Three Spring Boot microservices: control plane, data plane, and analytics service.',
+      },
+      {
+        label: 'Live Propagation',
+        detail: 'Routes created in the React admin console propagate over Kafka with zero restart.',
+      },
+      {
+        label: 'Security & Speed',
+        detail: 'JWT (OAuth2 resource server), RestClient inter-service calls, and Redis route caching.',
+      },
+      {
+        label: 'Data & Infra',
+        detail: 'MySQL via Flyway, MongoDB usage events via Kafka, containerized with Docker Compose.',
+      },
     ],
   },
   {
+    index: '02',
     title: 'DialogBuddy',
-    tagline: 'English-speaking platform with peer-to-peer WebRTC voice calls',
-    stack: ['Java', 'Spring Boot', 'WebSocket', 'WebRTC', 'PostgreSQL', 'Redis', 'JWT', 'Docker'],
+    subtitle: 'English speaking platform with peer-to-peer WebRTC voice calls',
     url: 'https://dialogbuddy.com',
     linkLabel: 'dialogbuddy.com',
-    points: [
-      'Backend matches available users and connects them over peer-to-peer WebRTC voice calls.',
-      'WebSocket-based WebRTC signaling with a TURN/STUN service for reliable audio across NATs, plus a matchmaking service.',
-      'Scaled presence and signaling across instances with Redis pub/sub; secured traffic with JWT + Google OAuth2 and a JWT WebSocket handshake interceptor.',
-      'Modeled users, calls, chat and friendships in PostgreSQL (Flyway); multi-stage Docker build, tested with Testcontainers.',
+    stack: ['Java', 'Spring Boot', 'WebRTC', 'WebSocket', 'PostgreSQL', 'Redis', 'JWT', 'Docker'],
+    specs: [
+      {
+        label: 'Matchmaking',
+        detail: 'Backend service pairs available speakers and connects them over peer-to-peer WebRTC voice.',
+      },
+      {
+        label: 'Signaling & NAT',
+        detail: 'WebSocket-based WebRTC signaling paired with TURN/STUN for reliable audio across NATs.',
+      },
+      {
+        label: 'Scale & Auth',
+        detail: 'Redis pub/sub across instances, secured with JWT, Google OAuth2, and WS handshake guard.',
+      },
+      {
+        label: 'Data & Testing',
+        detail: 'PostgreSQL + Flyway migrations, multi-stage Docker build, verified with Testcontainers.',
+      },
     ],
   },
 ];
